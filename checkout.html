@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NYRA Checkout</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:#fff7fb;
+padding:40px 20px;
+}
+
+.checkout-box{
+max-width:700px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+
+h1{
+text-align:center;
+color:#cc0066;
+margin-bottom:25px;
+}
+
+input,textarea,select{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:15px;
+background:#ffe4f1;
+font-size:15px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:18px;
+margin-top:25px;
+border:none;
+border-radius:30px;
+background:#cc0066;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* BACK BUTTON */
+.back-btn{
+background:#500336;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="checkout-box">
+
+<h1>Checkout 💖</h1>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<textarea id="address" placeholder="Address"></textarea>
+
+<input type="text" id="city" placeholder="City">
+
+<input type="text" id="state" placeholder="State">
+
+<input type="text" id="pincode" placeholder="Pincode">
+
+<select id="payment">
+
+<option value="Cash on Delivery">Cash on Delivery 💵</option>
+<option value="UPI Payment">UPI Payment 📱</option>
+<option value="Card Payment">Card Payment 💳</option>
+
+</select>
+
+<button onclick="placeOrder()">
+Pay Now 💕
+</button>
+
+<button class="back-btn" onclick="goBack()">
+⬅ Back
+</button>
+
+</div>
+
+<script>
+
+function goBack(){
+window.location.href = "cart.html";
+}
+
+function placeOrder(){
+
+let orderData = {
+name: document.getElementById("name").value,
+email: document.getElementById("email").value,
+phone: document.getElementById("phone").value,
+address: document.getElementById("address").value,
+city: document.getElementById("city").value,
+state: document.getElementById("state").value,
+pincode: document.getElementById("pincode").value,
+payment: document.getElementById("payment").value,
+trackingID: "NYRA" + Math.floor(Math.random()*999999)
+};
+
+/* SAVE LOCALLY */
+localStorage.setItem("name", orderData.name);
+localStorage.setItem("email", orderData.email);
+localStorage.setItem("phone", orderData.phone);
+localStorage.setItem("address", orderData.address);
+localStorage.setItem("city", orderData.city);
+localStorage.setItem("state", orderData.state);
+localStorage.setItem("pincode", orderData.pincode);
+localStorage.setItem("payment", orderData.payment);
+localStorage.setItem("trackingID", orderData.trackingID);
+
+/* BACKEND FETCH */
+fetch("http://127.0.0.1:8000/place-order", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(orderData)
+})
+.then(res => res.json())
+.then(data => {
+console.log("Order success:", data);
+window.location.href = "confirmation.html";
+})
+.catch(err => {
+console.log("Backend error:", err);
+window.location.href = "confirmation.html";
+});
+
+}
+
+</script>
+
+</body>
+</html>

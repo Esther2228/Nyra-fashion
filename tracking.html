@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Track Order - NYRA</title>
+
+<style>
+
+body{
+font-family:Poppins,sans-serif;
+background:#fff7fb;
+padding:40px;
+text-align:center;
+}
+
+.box{
+max-width:600px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+
+h1{
+color:#cc0066;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:#ffe4f1;
+margin-top:15px;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:15px;
+border:none;
+border-radius:30px;
+background:#cc0066;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.status{
+margin-top:25px;
+font-size:18px;
+color:#444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Track Your Order 📦</h1>
+
+<input type="text" id="trackInput" placeholder="Enter Tracking ID">
+
+<button onclick="trackOrder()">
+Track Now
+</button>
+
+<div class="status" id="status"></div>
+
+</div>
+
+<script>
+
+function trackOrder(){
+
+let input =
+document.getElementById("trackInput").value;
+
+let saved =
+localStorage.getItem("trackingID");
+
+if(input === saved){
+document.getElementById("status").innerHTML =
+"Order Confirmed & Being Processed 💖";
+}
+else{
+document.getElementById("status").innerHTML =
+"Invalid Tracking ID ❌";
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NYRA Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#fff7fb;
+overflow-x:hidden;
+}
+
+/* FLOATING BG */
+
+.lux-brand-bg{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:170px;
+font-family:'Playfair Display',serif;
+color:rgba(255,105,180,0.05);
+z-index:-1;
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translate(-50%,-50%)}
+50%{transform:translate(-50%,-53%)}
+100%{transform:translate(-50%,-50%)}
+}
+
+/* FLASH SALE */
+
+.flash-sale{
+background:linear-gradient(135deg,#ff4da6,#ff80bf);
+color:white;
+text-align:center;
+padding:15px;
+font-weight:600;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:1;}
+50%{opacity:0.7;}
+100%{opacity:1;}
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#c2185b;
+color:white;
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.logo{
+font-size:30px;
+font-family:'Playfair Display',serif;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:20px;
+font-weight:500;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:60px 20px 40px;
+}
+
+.hero h1{
+font-size:55px;
+color:#cc0066;
+font-family:'Playfair Display',serif;
+}
+
+.hero p{
+color:#666;
+margin-top:10px;
+}
+
+.search-box{
+margin-top:25px;
+}
+
+.search-box input{
+width:320px;
+padding:14px;
+border:none;
+border-radius:30px;
+outline:none;
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* PRODUCTS */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+padding:40px 20px;
+}
+
+.card{
+width:240px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 8px 30px rgba(0,0,0,0.08);
+transition:0.4s;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:290px;
+object-fit:cover;
+}
+
+.badge{
+position:absolute;
+top:12px;
+left:12px;
+background:#ff4da6;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+.heart{
+position:absolute;
+top:12px;
+right:12px;
+width:35px;
+height:35px;
+background:white;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+font-size:18px;
+}
+
+.heart.active{
+background:#ff4da6;
+color:white;
+}
+
+.card-content{
+padding:15px;
+}
+
+.card h3{
+color:#cc0066;
+margin-bottom:5px;
+}
+
+.price{
+font-weight:600;
+color:#444;
+margin-bottom:8px;
+}
+
+.rating{
+color:gold;
+margin-bottom:12px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#d81f7b,#ff80bf);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:#c2185b;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:50px;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+bottom:20px;
+left:20px;
+background:white;
+padding:15px 20px;
+border-radius:15px;
+box-shadow:0 6px 20px rgba(0,0,0,0.15);
+display:none;
+z-index:9999;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="lux-brand-bg">NYRA</div>
+
+<div class="flash-sale">
+✨ FLASH SALE — UP TO 50% OFF TODAY ✨
+</div>
+
+<nav>
+
+<div class="logo">NYRA fashion</div>
+
+<div>
+<a href="index.html">Home</a>
+
+<a href="wishlist.html">
+Wishlist ❤️
+<span id="wishlist-count">0</span>
+</a>
+
+<a href="cart.html">
+Cart 🛒
+<span id="cart-count">0</span>
+</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Fashion for every you</h1>
+
+<p>Elegant • Feminine • Luxury Aesthetic</p>
+
+<div class="search-box">
+<input type="text" placeholder="Search cute outfits...">
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<div class="container">
+
+<!-- PRODUCT 1 -->
+
+<div class="card">
+
+<div class="badge">BESTSELLER</div>
+
+<div class="heart"
+data-product="Pink Satin Dress"
+onclick="addToWishlist(this,'Pink Satin Dress','pinkdress.jpg','₹899')">
+♡
+</div>
+
+<img src="pinkdress.jpg">
+
+<div class="card-content">
+
+<h3>Pink Satin Dress</h3>
+
+<div class="price">₹899</div>
+
+<div class="rating">★★★★★</div>
+
+<button onclick="addToCart('Pink Satin Dress','pinkdress.jpg','₹899')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="card">
+
+<div class="badge">NEW</div>
+
+<div class="heart"
+data-product="Soft Girl Outfit"
+onclick="addToWishlist(this,'Soft Girl Outfit','soft.jpg','₹1099')">
+♡
+</div>
+
+<img src="soft.jpg">
+
+<div class="card-content">
+
+<h3>Soft Girl Outfit</h3>
+
+<div class="price">₹1099</div>
+
+<div class="rating">★★★★★</div>
+
+<button onclick="addToCart('Soft Girl Outfit','soft.jpg','₹1099')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="card">
+
+<div class="badge">HOT</div>
+
+<div class="heart"
+data-product="Elegant Top"
+onclick="addToWishlist(this,'Elegant Top','Top.jpg','₹699')">
+♡
+</div>
+
+<img src="top.jpg">
+
+<div class="card-content">
+
+<h3>Elegant Top</h3>
+
+<div class="price">₹699</div>
+
+<div class="rating">★★★★☆</div>
+
+<button onclick="addToCart('Elegant Top','top.jpg','₹699')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="card">
+
+<div class="badge">TRENDING</div>
+
+<div class="heart"
+data-product="Denim Skirt"
+onclick="addToWishlist(this,'Denim Skirt','mini.jpg','₹999')">
+♡
+</div>
+
+<img src="mini.jpg">
+
+<div class="card-content">
+
+<h3>Denim Skirt</h3>
+
+<div class="price">₹999</div>
+
+<div class="rating">★★★★★</div>
+
+<button onclick="addToCart('Denim Skirt','mini.jpg','₹999')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="card">
+
+<div class="badge">HOT</div>
+
+<div class="heart"
+data-product="Denim Coat Set"
+onclick="addToWishlist(this,'Denim Coat Set','demin.jpg','₹1799')">
+♡
+</div>
+
+<img src="demin.jpg">
+
+<div class="card-content">
+
+<h3>Denim Coat Set</h3>
+
+<div class="price">₹1799</div>
+
+<div class="rating">★★★★★</div>
+
+<button onclick="addToCart('Denim Coat Set','demin.jpg','₹1799')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="card">
+
+<div class="heart"
+data-product="Elegant White Gown"
+onclick="addToWishlist(this,'Elegant White Gown','whitedress.jpg','₹2199')">
+♡
+</div>
+
+<img src="whitedress.jpg">
+
+<div class="card-content">
+
+<h3>Elegant White Gown</h3>
+
+<div class="price">₹2199</div>
+
+<div class="rating">★★★★★</div>
+
+<button onclick="addToCart('Elegant White Gown','whitedress.jpg','₹2199')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCT 7 -->
+
+<div class="card">
+
+<div class="badge">BESTSELLER</div>
+
+<div class="heart"
+data-product="Black Kurta"
+onclick="addToWishlist(this,'Black Kurta','kurta.jpg','₹1499')">
+♡
+</div>
+
+<img src="kurta.jpg">
+
+<div class="card-content">
+
+<h3>Black Kurta</h3>
+
+<div class="price">₹1499</div>
+
+<div class="rating">★★★★★</div>
+
+<button onclick="addToCart('Black Kurta','kurta.jpg','₹1499')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+</div>
+
+<footer>
+
+<h2>NYRA ✨</h2>
+
+<p>Designed by Esther 💖</p>
+
+<p>Thank you for visiting our feminine fashion world ✨</p>
+
+</footer>
+
+<div class="popup" id="popup"></div>
+
+<script>
+
+/* STORAGE */
+
+let wishlist =
+JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+/* COUNTS */
+
+function updateCounts(){
+
+document.getElementById("wishlist-count").innerHTML =
+wishlist.length;
+
+document.getElementById("cart-count").innerHTML =
+cart.length;
+
+}
+
+updateCounts();
+
+/* ACTIVE HEARTS */
+
+window.onload = function(){
+
+document.querySelectorAll(".heart").forEach(heart=>{
+
+let product =
+heart.getAttribute("data-product");
+
+let exists =
+wishlist.find(item => item.name === product);
+
+if(exists){
+
+heart.classList.add("active");
+
+heart.innerHTML = "❤️";
+
+}
+
+});
+
+};
+
+/* WISHLIST */
+
+function addToWishlist(element,product,image,price){
+
+let existing =
+wishlist.find(item => item.name === product);
+
+if(existing){
+
+wishlist =
+wishlist.filter(item => item.name !== product);
+
+element.classList.remove("active");
+
+element.innerHTML = "♡";
+
+alert(product + " removed from wishlist");
+
+}else{
+
+wishlist.push({
+name:product,
+image:image,
+price:price
+});
+
+element.classList.add("active");
+
+element.innerHTML = "❤️";
+
+alert(product + " added to wishlist 💖");
+
+}
+
+localStorage.setItem(
+"wishlist",
+JSON.stringify(wishlist)
+);
+
+updateCounts();
+
+}
+
+/* CART */
+
+function addToCart(product,image,price){
+
+cart.push({
+name:product,
+image:image,
+price:price
+});
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+fetch("http://127.0.0.1:8000/add-to-cart", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+
+name: product,
+image: image,
+price: price
+
+})
+
+})
+
+.then(res => res.json())
+
+.then(data => {
+
+console.log(data);
+
+});
+
+updateCounts();
+
+alert(product + " added to cart 🛒");
+
+}
+
+/* POPUPS */
+
+const popup =
+document.getElementById("popup");
+
+const names = [
+"Aarohi from Delhi",
+"Sana from Bangalore",
+"Mia from Chennai",
+"Ananya from Mumbai",
+"Diya from Hyderabad"
+];
+
+const products = [
+"Pink Satin Dress",
+"Soft Girl Outfit",
+"Elegant Top",
+"Denim Skirt",
+"Black Kurta"
+];
+
+function showPopup(){
+
+const randomName =
+names[Math.floor(Math.random() * names.length)];
+
+const randomProduct =
+products[Math.floor(Math.random() * products.length)];
+
+popup.innerHTML =
+"<b>" + randomName +
+"</b><br>just purchased <b>" +
+randomProduct +
+"</b> 💕";
+
+popup.style.display = "block";
+
+setTimeout(()=>{
+
+popup.style.display = "none";
+
+},4000);
+
+}
+
+setInterval(showPopup,7000);
+
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

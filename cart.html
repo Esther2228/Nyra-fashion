@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NYRA Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#fff7fb;
+}
+
+nav{
+background:#c2185b;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:30px;
+font-family:'Playfair Display',serif;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.title{
+text-align:center;
+padding:50px 20px 20px;
+}
+
+.title h1{
+font-size:50px;
+color:#cc0066;
+font-family:'Playfair Display',serif;
+}
+
+.cart-container{
+display:flex;
+flex-wrap:wrap;
+gap:30px;
+padding:40px;
+justify-content:center;
+}
+
+.cart-items{
+flex:2;
+min-width:320px;
+}
+
+.cart-card{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+display:flex;
+gap:20px;
+align-items:center;
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.cart-card img{
+width:120px;
+height:140px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.summary{
+flex:1;
+min-width:320px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.summary h2{
+color:#cc0066;
+margin-bottom:20px;
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+.total{
+font-size:24px;
+font-weight:600;
+color:#cc0066;
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#ffe4f1;
+margin-top:20px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:35px;
+margin-top:20px;
+background:linear-gradient(135deg,#d81f7b,#ff80bf);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.remove-btn{
+background:#ff4da6;
+padding:10px 18px;
+width:auto;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">NYRA</div>
+
+<div>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="wishlist.html">Wishlist</a>
+</div>
+
+</nav>
+
+<section class="title">
+
+<h1>Your Cart 🛒</h1>
+
+</section>
+
+<div class="cart-container">
+
+<div class="cart-items" id="cart-items"></div>
+
+<div class="summary">
+
+<h2>Order Summary</h2>
+
+<div class="summary-row">
+<span>Subtotal</span>
+<span id="subtotal">₹0</span>
+</div>
+
+<div class="summary-row">
+<span>Delivery Charge</span>
+<span>₹99</span>
+</div>
+
+<div class="summary-row">
+<span>Platform Fee</span>
+<span>₹49</span>
+</div>
+
+<div class="summary-row">
+<span>Handling Fee</span>
+<span>₹29</span>
+</div>
+
+<div class="summary-row">
+<span>Discount</span>
+<span id="discount">- ₹0</span>
+</div>
+
+<hr style="margin:20px 0;">
+
+<div class="summary-row total">
+<span>Total</span>
+<span id="total">₹0</span>
+</div>
+
+<input type="text" id="coupon" placeholder="Apply Coupon">
+
+<button onclick="applyCoupon()">
+Apply Coupon
+</button>
+
+<button onclick="goToCheckout()">
+Proceed To Checkout 💖
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartItems =
+document.getElementById("cart-items");
+
+let subtotal = 0;
+
+function renderCart(){
+
+cartItems.innerHTML = "";
+
+subtotal = 0;
+
+cart.forEach((item,index)=>{
+
+let price =
+parseInt(item.price.replace("₹",""));
+
+subtotal += price;
+
+cartItems.innerHTML += `
+
+<div class="cart-card">
+
+<img src="${item.image}">
+
+<div>
+
+<h2>${item.name}</h2>
+
+<p>${item.price}</p>
+
+<button class="remove-btn"
+onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+updateTotal();
+
+}
+
+function updateTotal(discount=0){
+
+document.getElementById("subtotal").innerHTML =
+"₹" + subtotal;
+
+let total =
+subtotal + 99 + 49 + 29 - discount;
+
+document.getElementById("discount").innerHTML =
+"- ₹" + Math.round(discount);
+
+document.getElementById("total").innerHTML =
+"₹" + Math.round(total);
+
+localStorage.setItem("finalTotal",total);
+
+}
+
+function applyCoupon(){
+
+let code =
+document.getElementById("coupon").value;
+
+let total =
+subtotal + 99 + 49 + 29;
+
+let discount = 0;
+
+if(code === "NEWTON"){
+
+let first = total * 0.10;
+
+total -= first;
+
+let second = total * 0.10;
+
+total -= second;
+
+discount = first + second;
+
+alert("NEWTON Applied 💖");
+
+}else{
+
+alert("Invalid Coupon ❌");
+
+}
+
+updateTotal(discount);
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+}
+
+function goToCheckout(){
+
+window.location.href =
+"checkout.html";
+
+}
+
+renderCart();
+
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

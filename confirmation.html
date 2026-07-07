@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NYRA Order Confirmation</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:#fff7fb;
+padding:40px 20px;
+}
+
+.confirm-box{
+max-width:750px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+
+h1{
+text-align:center;
+color:#cc0066;
+margin-bottom:30px;
+font-size:42px;
+}
+
+.info-box{
+background:#fff0f7;
+padding:25px;
+border-radius:20px;
+line-height:2.2;
+font-size:17px;
+}
+
+.info-box span{
+font-weight:bold;
+color:#cc0066;
+}
+
+.button-box{
+display:flex;
+gap:15px;
+margin-top:35px;
+flex-wrap:wrap;
+}
+
+.button-box button{
+
+flex:1;
+padding:16px;
+border:none;
+border-radius:30px;
+background:#cc0066;
+color:white;
+font-size:16px;
+cursor:pointer;
+
+}
+
+.button-box button:hover{
+opacity:0.9;
+}
+
+@media(max-width:768px){
+
+.button-box{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="confirm-box">
+
+<h1>Order Confirmed 💖</h1>
+
+<div class="info-box">
+
+<p>
+<span>Name:</span>
+<span id="name"></span>
+</p>
+
+<p>
+<span>Email:</span>
+<span id="email"></span>
+</p>
+
+<p>
+<span>Phone Number:</span>
+<span id="phone"></span>
+</p>
+
+<p>
+<span>Address:</span>
+<span id="address"></span>
+</p>
+
+<p>
+<span>Payment Method:</span>
+<span id="payment"></span>
+</p>
+
+<p>
+<span>Tracking ID:</span>
+<span id="tracking"></span>
+</p>
+
+</div>
+
+<div class="button-box">
+
+<button onclick="window.location.href='shop.html'">
+
+Shop More 🛍️
+
+</button>
+
+<button onclick="window.location.href='tracking.html'">
+
+Track Order 📦
+
+</button>
+
+<button onclick="window.location.href='index.html'">
+
+Go To Homepage 🏠
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* SHOW ORDER DETAILS */
+
+document.getElementById("name").innerHTML =
+localStorage.getItem("name");
+
+document.getElementById("email").innerHTML =
+localStorage.getItem("email");
+
+document.getElementById("phone").innerHTML =
+localStorage.getItem("phone");
+
+document.getElementById("address").innerHTML =
+localStorage.getItem("address");
+
+document.getElementById("payment").innerHTML =
+localStorage.getItem("payment");
+
+document.getElementById("tracking").innerHTML =
+localStorage.getItem("trackingID");
+
+</script>
+
+</body>
+</html>

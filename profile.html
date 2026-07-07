@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile - NYRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to bottom,#fff7fb,#ffe4f1);
+color:#444;
+}
+
+/* NAV */
+
+nav{
+background:#c2185b;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+}
+
+/* BACKGROUND TEXT */
+
+.bg{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:160px;
+font-family:'Cinzel',serif;
+color:rgba(0,0,0,0.04);
+z-index:-1;
+pointer-events:none;
+letter-spacing:8px;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:500px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+h1{
+font-family:'Cinzel',serif;
+color:#cc0066;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+
+input, select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#ff4da6,#ff80bf);
+color:white;
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* SUCCESS MESSAGE */
+
+.success{
+margin-top:20px;
+color:#cc0066;
+font-weight:600;
+display:none;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:25px;
+background:#c2185b;
+color:white;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg">NYRA</div>
+
+<!-- NAV -->
+<nav>
+
+<h2>NYRA</h2>
+
+<div>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="about.html">About</a>
+</div>
+
+</nav>
+
+<!-- PROFILE FORM -->
+<div class="container">
+
+<h1>My Profile 💖</h1>
+
+<input type="text" id="name" placeholder="Enter your name">
+
+<input type="email" id="email" placeholder="Enter your email">
+
+<input type="text" id="phone" placeholder="Enter phone number">
+
+<input type="number" id="age" placeholder="Enter your age">
+
+<select id="gender">
+<option value="">Select Gender</option>
+<option value="Female">Female</option>
+<option value="Male">Male</option>
+</select>
+
+<button onclick="submitProfile()">Submit</button>
+
+<div class="success" id="successMsg">
+✨ Profile Created Successfully 💖
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+<p>NYRA Fashion 💖</p>
+<p>Designed by Esther</p>
+
+</footer>
+
+<script>
+
+function submitProfile(){
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+let age = document.getElementById("age").value;
+let gender = document.getElementById("gender").value;
+
+if(name=="" || email=="" || phone=="" || age=="" || gender==""){
+alert("Please fill all fields 💖");
+return;
+}
+
+document.getElementById("successMsg").style.display = "block";
+
+}
+
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

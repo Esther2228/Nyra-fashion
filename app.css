@@ -1,0 +1,41 @@
+/* NYRA COMMON FUNCTIONS */
+
+/* SHOW ALERT */
+
+function showMessage(message){
+
+alert(message);
+
+}
+
+/* GO TO SHOP */
+
+function goToShop(){
+
+window.location.href = "shop.html";
+
+}
+
+/* GO TO CHECKOUT */
+
+function goToCheckout(){
+
+window.location.href = "checkout.html";
+
+}
+
+/* TRACK ORDER */
+
+function goToTracking(){
+
+window.location.href = "tracking.html";
+
+}
+
+/* SUCCESS MESSAGE */
+
+function orderPlaced(){
+
+alert("Order Placed Successfully 💖");
+
+}
